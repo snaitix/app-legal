@@ -833,6 +833,125 @@
           }
         }
       ]
+    },
+    "minuet": {
+      "name": "Minuet",
+      "accent": "#7247EC",
+      "accentDark": "#8458F7",
+      "updated": "2026-11-25",
+      "tagline": {
+        "en": "An AI companion you design yourself",
+        "ru": "ИИ-компаньон, которого вы создаёте сами"
+      },
+      "about": {
+        "en": "Minuet is an AI companion app for adults. You choose your companion's look, character and interests, then talk by text or voice; a 3D avatar answers out loud and moves their lips as they speak. Chats are kept on your iPhone. No account needed.",
+        "ru": "Minuet — приложение с ИИ-компаньоном для взрослых. Вы выбираете внешность, характер и интересы компаньона и общаетесь текстом или голосом; 3D-аватар отвечает вслух и двигает губами в такт речи. Чаты хранятся на iPhone. Аккаунт не нужен."
+      },
+      "data": {
+        "storage": "device",
+        "relay": true,
+        "minAge": 18,
+        "account": false,
+        "analytics": false,
+        "ads": false,
+        "subscriptions": true,
+        "permissions": [
+          "microphone",
+          "speech",
+          "photosAdd",
+          "notifications"
+        ]
+      },
+      "thirdParties": [
+        {
+          "name": "OpenAI",
+          "purpose": {
+            "en": "receives your messages, voice recordings, the companion's character and notes through our server to write replies, read them aloud, transcribe voice messages, check messages for harmful content and draw pictures, under its API terms, which do not use API data to train models by default",
+            "ru": "получает через наш сервер ваши сообщения, записи голоса, характер компаньона и заметки, чтобы писать ответы, озвучивать их, расшифровывать голосовые сообщения, проверять сообщения на вредный контент и рисовать картинки, по условиям своего API, согласно которым данные API по умолчанию не используются для обучения моделей"
+          }
+        },
+        {
+          "name": "Anthropic",
+          "purpose": {
+            "en": "receives the same conversation data through our server to write replies for Minuet Pro and as a backup for the free plan, under its commercial API terms, which do not use API data to train models",
+            "ru": "получает те же данные разговора через наш сервер, чтобы писать ответы для Minuet Pro и как резерв для бесплатного тарифа, по коммерческим условиям своего API, согласно которым данные API не используются для обучения моделей"
+          }
+        }
+      ],
+      "privacyNotes": {
+        "en": [
+          "Before the first message the app shows a screen naming what is sent and to whom, and asks for your consent. Nothing goes to an AI provider until you agree.",
+          "Your companions, chats, the notes a companion keeps about you, reminders and pictures are stored only on your iPhone. You can see or remove any note, reset a chat, delete a companion or delete everything in Settings.",
+          "To answer, the app sends the recent conversation, the companion's character and notes over an encrypted connection to our server, which forwards them to the AI provider. For a voice message the recording is sent for transcription; for a photo the companion's portrait is sent too. The server does not store messages, recordings or pictures.",
+          "Requests carry a random installation identifier used only for fair-use limits; providers receive a salted hash of it for abuse prevention. It is not linked to your name, Apple ID or contacts. With Minuet Pro, requests also carry the App Store-signed transaction of your subscription so the server can confirm the plan; it contains no payment details.",
+          "When you report a reply, the server keeps the reported text, the reason, the time and the salted hash so the report can be reviewed. This is the only content the server keeps.",
+          "Live speech in a conversation is recognised by Apple speech recognition. Pictures are saved to Photos only when you choose to, with add-only access. Notifications are used only for check-ins and reminders you turn on.",
+          "There is no analytics service, advertising or tracking, and the app does not ask for tracking permission."
+        ],
+        "ru": [
+          "Перед первым сообщением приложение показывает экран, где сказано, что и кому передаётся, и просит согласие. Пока вы не согласились, ничего не уходит к ИИ-провайдеру.",
+          "Компаньоны, чаты, заметки компаньона о вас, напоминания и картинки хранятся только на iPhone. Любую заметку можно посмотреть или удалить, чат можно сбросить, компаньона удалить, а в настройках можно удалить всё.",
+          "Чтобы ответить, приложение по зашифрованному соединению отправляет на наш сервер недавний разговор, характер компаньона и заметки; сервер пересылает их ИИ-провайдеру. Для голосового сообщения отправляется запись для расшифровки, для фото также портрет компаньона. Сервер не хранит сообщения, записи и картинки.",
+          "Запросы содержат случайный идентификатор установки, который нужен только для лимитов честного использования; провайдеры получают его хеш с солью для защиты от злоупотреблений. Он не связан с вашим именем, Apple ID и контактами. С Minuet Pro запросы также содержат подписанную App Store транзакцию подписки, чтобы сервер подтвердил тариф; платёжных данных в ней нет.",
+          "Если вы пожалуетесь на ответ, сервер сохранит текст ответа, причину, время и хеш с солью, чтобы жалобу можно было разобрать. Больше сервер ничего из содержимого не хранит.",
+          "Речь в разговоре распознаётся средствами Apple. Картинки сохраняются в «Фото» только по вашему выбору и с доступом только на добавление. Уведомления нужны только для сообщений и напоминаний, которые вы включили.",
+          "Сервисов аналитики, рекламы и отслеживания нет, разрешение на отслеживание приложение не запрашивает."
+        ]
+      },
+      "termsNotes": {
+        "en": [
+          "Minuet is for adults 18 and over. Companions are fictional characters and every reply, voice and picture is generated by AI. Replies can be wrong and are not medical, legal, financial or psychological advice. If you are in crisis, contact local emergency services; helplines are listed in Settings.",
+          "Sexual content and content that violates the AI providers' usage policies is refused. You can report any reply by pressing and holding it.",
+          "The free plan includes one companion with daily limits. Minuet Pro adds voice replies, pictures of your companion, longer conversations on the most capable model and up to six companions. Pro limits are generous but not unlimited. Automated access or attempts to bypass limits may lead to blocked access."
+        ],
+        "ru": [
+          "Minuet предназначен для взрослых 18+. Компаньоны — вымышленные персонажи, все ответы, голос и картинки создаёт ИИ. Ответы могут быть ошибочными и не являются медицинской, юридической, финансовой или психологической консультацией. В кризисной ситуации обратитесь в местные экстренные службы; телефоны доверия есть в настройках.",
+          "Откровенный сексуальный контент и контент, нарушающий правила ИИ-провайдеров, отклоняется. Пожаловаться на любой ответ можно долгим нажатием на него.",
+          "Бесплатный тариф включает одного компаньона с дневными лимитами. Minuet Pro добавляет голосовые ответы, картинки компаньона, более длинные разговоры на самой сильной модели и до шести компаньонов. Лимиты Pro большие, но не безграничные. Автоматизированный доступ или обход лимитов могут привести к блокировке."
+        ]
+      },
+      "faq": [
+        {
+          "q": {
+            "en": "Where are my chats stored?",
+            "ru": "Где хранятся мои чаты?"
+          },
+          "a": {
+            "en": "Only on your iPhone. There is no account and no cloud sync, so deleting the app deletes its data.",
+            "ru": "Только на iPhone. Аккаунта и облачной синхронизации нет, поэтому удаление приложения удаляет и его данные."
+          }
+        },
+        {
+          "q": {
+            "en": "My companion doesn't hear me",
+            "ru": "Компаньон меня не слышит"
+          },
+          "a": {
+            "en": "Open Settings > Minuet and allow Microphone and Speech Recognition, then turn the mic on again. You can also pick the language you speak in the app's Settings.",
+            "ru": "Откройте «Настройки» > Minuet, разрешите «Микрофон» и «Распознавание речи» и снова включите микрофон. Язык, на котором вы говорите, можно выбрать в настройках приложения."
+          }
+        },
+        {
+          "q": {
+            "en": "How do I cancel Minuet Pro?",
+            "ru": "Как отменить Minuet Pro?"
+          },
+          "a": {
+            "en": "Open Settings > your name > Subscriptions on your iPhone and choose Minuet. Cancel at least 24 hours before the period ends.",
+            "ru": "Откройте на iPhone «Настройки» > ваше имя > «Подписки» и выберите Minuet. Отмените не позже чем за 24 часа до конца периода."
+          }
+        },
+        {
+          "q": {
+            "en": "I paid for Pro but it isn't on",
+            "ru": "Pro оплачен, но не включился"
+          },
+          "a": {
+            "en": "Open the Pro screen and tap Restore purchases while signed in with the same Apple Account.",
+            "ru": "Откройте экран Pro и нажмите «Восстановить покупки» под тем же Apple Аккаунтом."
+          }
+        }
+      ]
     }
   }
 }

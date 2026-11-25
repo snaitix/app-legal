@@ -101,6 +101,8 @@ const PERMISSIONS = {
     microphone: "Microphone — only while you record or dictate inside the app.",
     contacts: "Contacts — only for the feature that needs them; they are not uploaded.",
     tracking: "Tracking (ATT) — asked only to measure advertising; you can decline.",
+    photosAdd: "Photos (add only) — to save the pictures you choose; the app cannot see your library.",
+    speech: "Speech recognition — to turn what you say into text for the app.",
   },
   ru: {
     camera: "Камера — чтобы фотографировать или сканировать документы внутри приложения. Снимки остаются в приложении.",
@@ -112,6 +114,8 @@ const PERMISSIONS = {
     microphone: "Микрофон — только во время записи или диктовки в приложении.",
     contacts: "Контакты — только для функции, которой они нужны; на серверы они не загружаются.",
     tracking: "Отслеживание (ATT) — запрашивается только для измерения рекламы; можно отказаться.",
+    photosAdd: "Фото (только добавление) — чтобы сохранять выбранные вами картинки; медиатеку приложение не видит.",
+    speech: "Распознавание речи — чтобы превращать сказанное вами в текст для приложения.",
   },
 };
 
@@ -126,11 +130,15 @@ function privacy(app, contact) {
   if (lang === "ru") {
     return [
       { p: [`Настоящая Политика описывает, как приложение ${name} («Приложение», «мы») обрабатывает информацию. Используя Приложение, вы соглашаетесь с этой Политикой.`] },
-      { h: "Кратко о главном", p: [app.about?.ru, onDevice
+      { h: "Кратко о главном", p: [app.about?.ru, data.relay
+        ? "Всё, что вы добавляете в Приложение, хранится на вашем устройстве. Для ответа на ваш запрос нужные данные проходят через наш сервер к указанным ниже провайдерам; сервер их не хранит."
+        : onDevice
         ? "Всё, что вы добавляете в Приложение, хранится на вашем устройстве. У нас нет серверов с вашими данными и нет к ним доступа."
         : "Мы обрабатываем только те данные, которые нужны для работы Приложения, и не продаём их."].filter(Boolean) },
       { h: "Какие данные обрабатываются", ul: [
-        onDevice
+        data.relay
+          ? "Ваш контент хранится локально на устройстве. То, что нужно для запроса, передаётся через наш сервер провайдерам из раздела «Третьи стороны» и на сервере не сохраняется."
+          : onDevice
           ? "Ваш контент (документы, фотографии, записи, заметки) — хранится локально на устройстве и не передаётся нам."
           : "Ваш контент — хранится на наших серверах в объёме, необходимом для работы и синхронизации Приложения.",
         data.account
@@ -149,7 +157,9 @@ function privacy(app, contact) {
       { h: "Хранение и удаление", p: [onDevice
         ? "Данные хранятся на устройстве, пока вы не удалите их в Приложении или не удалите само Приложение. Они могут попасть в резервную копию вашего устройства (iCloud или компьютер) — ею управляете вы и Apple."
         : `Данные хранятся, пока вы пользуетесь Приложением. Чтобы удалить их, напишите нам: ${contact}.`] },
-      { h: "Дети", p: ["Приложение не предназначено для детей младше 13 лет, и мы сознательно не собираем их данные."] },
+      { h: "Дети", p: [data.minAge
+        ? `Приложение предназначено для взрослых от ${data.minAge} лет. Оно не адресовано несовершеннолетним, и мы сознательно не собираем их данные.`
+        : "Приложение не предназначено для детей младше 13 лет, и мы сознательно не собираем их данные."] },
       { h: "Ваши права", p: [onDevice
         ? "Ваши данные находятся у вас: вы можете изменить, экспортировать или удалить их в любой момент прямо в Приложении."
         : "Вы можете запросить доступ к своим данным, их исправление или удаление, написав нам."] },
@@ -159,11 +169,15 @@ function privacy(app, contact) {
   }
   return [
     { p: [`This Policy explains how the ${name} app (the "App", "we") handles information. By using the App you agree to this Policy.`] },
-    { h: "In short", p: [app.about?.en, onDevice
+    { h: "In short", p: [app.about?.en, data.relay
+      ? "Everything you add to the App is stored on your device. To answer a request, the data it needs passes through our server to the providers listed below; the server does not keep it."
+      : onDevice
       ? "Everything you add to the App is stored on your device. We run no servers holding your data and have no access to it."
       : "We process only the data needed to run the App and never sell it."].filter(Boolean) },
     { h: "Data that is processed", ul: [
-      onDevice
+      data.relay
+        ? "Your content is stored locally on your device. What a request needs is sent through our server to the providers under Third parties and is not stored on the server."
+        : onDevice
         ? "Your content (documents, photos, records, notes) — stored locally on your device and never sent to us."
         : "Your content — stored on our servers to the extent needed to run and sync the App.",
       data.account
@@ -182,7 +196,9 @@ function privacy(app, contact) {
     { h: "Retention and deletion", p: [onDevice
       ? "Data stays on your device until you delete it in the App or delete the App itself. It may be included in your device backup (iCloud or computer), which is controlled by you and Apple."
       : `Data is kept while you use the App. To have it deleted, write to us: ${contact}.`] },
-    { h: "Children", p: ["The App is not directed to children under 13 and we do not knowingly collect their data."] },
+    { h: "Children", p: [data.minAge
+      ? `The App is for adults aged ${data.minAge} and over. It is not directed to minors and we do not knowingly collect their data.`
+      : "The App is not directed to children under 13 and we do not knowingly collect their data."] },
     { h: "Your rights", p: [onDevice
       ? "Your data is in your hands: you can edit, export or delete it at any time right in the App."
       : "You can ask us for access to your data, its correction or deletion."] },
