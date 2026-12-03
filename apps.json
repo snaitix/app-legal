@@ -614,7 +614,7 @@
       "name": "VideoClips AI",
       "accent": "#C9410C",
       "accentDark": "#FF763D",
-      "updated": "2026-11-17",
+      "updated": "2026-12-03",
       "tagline": {
         "en": "Long videos into vertical clips with captions",
         "ru": "Длинные видео в вертикальные клипы с субтитрами"
@@ -654,6 +654,7 @@
       "privacyNotes": {
         "en": [
           "Your videos, their audio, frames and the clips you export never leave your iPhone. Projects are kept in the app's storage until you delete them and are excluded from iCloud backup.",
+          "Face data: to keep the speaker in frame when the App crops a video to 9:16, Apple's Vision framework detects faces on the device in reduced-size frames (5 per second). The App keeps only the position and size of a face rectangle (normalized coordinates) and timestamps. It does not use face landmarks, face geometry, Face ID or TrueDepth data, does not recognize or identify people and does not create faceprints. This face data never leaves the device, is not sent to our server, OpenAI, Firebase or any other third party, and is not used for analytics, advertising or tracking. It is stored only inside the project in the App's local storage, excluded from iCloud backup, and is deleted permanently when you delete the project or the App.",
           "Speech in your video is turned into text by Apple speech recognition on the device only; no audio is sent anywhere.",
           "To find the best moments, the app sends the transcript text with timestamps, its language and the video type you chose over an encrypted connection to our server, which forwards it to OpenAI. Rewriting a hook sends the text of one clip. The text is used only to answer your request; it is not sold or used for advertising.",
           "Requests to AI carry no name, Apple ID, contacts or device identifiers.",
@@ -663,6 +664,7 @@
         ],
         "ru": [
           "Ваши видео, их звук, кадры и экспортированные клипы не покидают iPhone. Проекты хранятся в памяти приложения, пока вы их не удалите, и не попадают в резервную копию iCloud.",
+          "Данные лица: чтобы при обрезке видео в 9:16 говорящий оставался в кадре, фреймворк Apple Vision определяет лица на устройстве в уменьшенных кадрах (5 в секунду). Приложение сохраняет только положение и размер прямоугольника лица (нормализованные координаты) и таймкоды. Оно не использует ключевые точки и геометрию лица, данные Face ID или TrueDepth, не распознаёт и не идентифицирует людей и не создаёт биометрические шаблоны. Эти данные не покидают устройство, не передаются на наш сервер, OpenAI, Firebase или иным третьим лицам и не используются для аналитики, рекламы или отслеживания. Они хранятся только внутри проекта в локальном хранилище Приложения, исключены из резервной копии iCloud и удаляются безвозвратно при удалении проекта или Приложения.",
           "Речь в видео преобразуется в текст распознаванием речи Apple только на устройстве; звук никуда не отправляется.",
           "Чтобы найти лучшие моменты, приложение по зашифрованному соединению отправляет на наш сервер текст расшифровки с таймкодами, его язык и выбранный тип видео; сервер пересылает их в OpenAI. Для переписывания хука отправляется текст одного клипа. Текст используется только для ответа на ваш запрос, не продаётся и не используется для рекламы.",
           "Запросы к AI не содержат имени, Apple ID, контактов и идентификаторов устройства.",
